@@ -1,0 +1,21 @@
+{
+  "name": "pandit-pat-pooja",
+  "version": "1.0.0",
+  "description": "E-commerce website for Pandit Pat Pooja - Spiritual Services & Pooja Items",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx serve .",
+    "dev": "npx serve ."
+  },
+  "keywords": [
+    "pooja",
+    "spiritual",
+    "ecommerce",
+    "shopify",
+    "pandit"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+
+

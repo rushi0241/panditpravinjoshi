@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pandit Pravin Joshi - Spiritual Services & Pooja Items</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Razorpay Payment Gateway -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- EmailJS for Contact Form -->
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>🕉️ Pandit Pravin Joshi</h1>
+                </div>
+                <nav class="nav">
+                    <a href="#home" class="nav-link" data-translate="nav.home">Home</a>
+                    <a href="#products" class="nav-link" data-translate="nav.products">Products</a>
+                    <a href="#gallery" class="nav-link" data-translate="nav.gallery">Gallery</a>
+                    <a href="#services" class="nav-link" data-translate="nav.services">Services</a>
+                    <a href="#about" class="nav-link" data-translate="nav.about">About</a>
+                    <a href="#contact" class="nav-link" data-translate="nav.contact">Contact</a>
+                </nav>
+                <div class="header-actions">
+                    <button class="whatsapp-btn" onclick="openWhatsApp()" data-translate="header.whatsapp" title="WhatsApp">
+                        💬 WhatsApp
+                    </button>
+                    <button class="cart-btn" id="cartBtn">
+                        🛒 <span data-translate="header.cart">Cart</span> (<span id="cartCount">0</span>)
+                    </button>
+                    <div class="language-switcher">
+                        <button class="lang-btn" id="langBtn">🌐 EN</button>
+                        <div class="lang-dropdown" id="langDropdown">
+                            <button onclick="changeLanguage('en')">🇬🇧 English</button>
+                            <button onclick="changeLanguage('mr')">🇮🇳 मराठी</button>
+                            <button onclick="changeLanguage('hi')">🇮🇳 हिंदी</button>
+                            <button onclick="changeLanguage('gu')">🇮🇳 ગુજરાતી</button>
+                        </div>
+                    </div>
+                    <button class="mobile-menu-btn" id="mobileMenuBtn">☰</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <h2 class="hero-title" data-translate="hero.title">Sacred Pooja Items & Spiritual Services</h2>
+                <p class="hero-subtitle" data-translate="hero.subtitle">Authentic religious items and expert pandit services for all your spiritual needs</p>
+                <a href="#products" class="btn btn-primary" data-translate="hero.shopNow">Shop Now</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Products -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title" data-translate="sections.products">Our Products & Services</h2>
+            <div class="collections-filter" id="collectionsFilter">
+                <!-- Collections will be dynamically loaded -->
+            </div>
+            <div class="products-grid" id="productsGrid">
+                <!-- Products will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="gallery-section" id="gallery">
+        <div class="container">
+            <h2 class="section-title" data-translate="sections.gallery">Photo Gallery</h2>
+            <p class="gallery-subtitle" data-translate="gallery.subtitle">View our pooja ceremonies and spiritual services</p>
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery images will be dynamically loaded -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services-section" id="services">
+        <div class="container">
+            <h2 class="section-title" data-translate="sections.services">Our Services</h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">🕉️</div>
+                    <h3 data-translate="services.poojaServices">Pooja Services</h3>
+                    <p data-translate="services.poojaServicesDesc">Expert pandit services for all occasions including weddings, housewarming, and festivals</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📿</div>
+                    <h3 data-translate="services.poojaItems">Pooja Items</h3>
+                    <p data-translate="services.poojaItemsDesc">Authentic and high-quality pooja items, idols, and spiritual accessories</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">📅</div>
+                    <h3 data-translate="services.muhurat">Muhurat Selection</h3>
+                    <p data-translate="services.muhuratDesc">Professional guidance for selecting auspicious dates and times for your events</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🏠</div>
+                    <h3 data-translate="services.homeVisits">Home Visits</h3>
+                    <p data-translate="services.homeVisitsDesc">Convenient home visit services for all your spiritual and religious needs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="about-content">
+                <h2 class="section-title" data-translate="sections.about">About Us</h2>
+                <p data-translate="about.p1">Pandit Pravin Joshi has been serving the community with authentic spiritual services and high-quality pooja items for years. Our experienced pandits and curated collection of religious items ensure that your spiritual journey is blessed and meaningful.</p>
+                <p data-translate="about.p2">We understand the importance of tradition and authenticity in religious practices, which is why we source only the finest products and work with the most respected pandits in the field.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <h2 class="section-title" data-translate="sections.contact">Contact Us</h2>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <strong data-translate="contact.phone">Phone:</strong> +91 XXX XXX XXXX
+                    </div>
+                    <div class="contact-item">
+                        <strong data-translate="contact.email">Email:</strong> info@panditpravinjoshi.com
+                    </div>
+                    <div class="contact-item">
+                        <strong data-translate="contact.address">Address:</strong> Your Address Here, City, State
+                    </div>
+                </div>
+                <form class="contact-form" id="contactForm">
+                    <input type="text" id="contactName" name="name" data-placeholder="contact.namePlaceholder" placeholder="Your Name" required>
+                    <input type="email" id="contactEmail" name="email" data-placeholder="contact.emailPlaceholder" placeholder="Your Email" required>
+                    <input type="tel" id="contactPhone" name="phone" data-placeholder="contact.phonePlaceholder" placeholder="Your Phone" required>
+                    <textarea id="contactMessage" name="message" data-placeholder="contact.messagePlaceholder" placeholder="Your Message" rows="5" required></textarea>
+                    <button type="submit" class="btn btn-primary" id="submitBtn" data-translate="contact.sendMessage">Send Message</button>
+                    <div id="formStatus" class="form-status"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Pandit Pravin Joshi</h3>
+                    <p data-translate="footer.tagline">Your trusted source for spiritual services and pooja items</p>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.quickLinks">Quick Links</h4>
+                    <a href="#home" data-translate="nav.home">Home</a>
+                    <a href="#products" data-translate="nav.products">Products</a>
+                    <a href="#services" data-translate="nav.services">Services</a>
+                    <a href="#about" data-translate="nav.about">About</a>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.followUs">Follow Us</h4>
+                    <div class="social-links">
+                        <a href="#" target="_blank">Facebook</a>
+                        <a href="#" target="_blank">Instagram</a>
+                        <a href="javascript:void(0)" onclick="openWhatsApp()">WhatsApp</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4 data-translate="footer.legal">Legal</h4>
+                    <a href="#privacy-policy" onclick="showPrivacyPolicy()" data-translate="footer.privacyPolicy">Privacy Policy</a>
+                    <a href="#terms" onclick="showTerms()" data-translate="footer.terms">Terms & Conditions</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span class="currentYear"></span> Pandit Pravin Joshi. <span data-translate="footer.copyright">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cart Modal -->
+    <div class="modal" id="cartModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 data-translate="cart.title">Shopping Cart</h2>
+                <button class="close-btn" id="closeCart">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="cartItems"></div>
+                <div class="cart-total">
+                    <strong><span data-translate="cart.total">Total</span>: ₹<span id="cartTotal">0</span></strong>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="clearCart" data-translate="cart.clearCart">Clear Cart</button>
+                <button class="btn btn-primary" id="checkoutBtn" data-translate="cart.checkout">Checkout</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="mobile-menu-content">
+            <button class="close-mobile-menu" id="closeMobileMenu">&times;</button>
+            <nav class="mobile-nav">
+                <a href="#home" onclick="closeMobileMenuFunc()" data-translate="nav.home">Home</a>
+                <a href="#products" onclick="closeMobileMenuFunc()" data-translate="nav.products">Products</a>
+                <a href="#services" onclick="closeMobileMenuFunc()" data-translate="nav.services">Services</a>
+                <a href="#about" onclick="closeMobileMenuFunc()" data-translate="nav.about">About</a>
+                <a href="#contact" onclick="closeMobileMenuFunc()" data-translate="nav.contact">Contact</a>
+                <a href="javascript:void(0)" onclick="openWhatsApp(); closeMobileMenuFunc();">WhatsApp</a>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="modal" id="privacyModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Privacy Policy</h2>
+                <button class="close-btn" onclick="closeModal('privacyModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Information We Collect</h3>
+                <p>We collect information that you provide directly to us, including your name, email address, phone number, and address when you place an order or contact us.</p>
+                
+                <h3>How We Use Your Information</h3>
+                <p>We use the information we collect to process your orders, communicate with you, and improve our services.</p>
+                
+                <h3>Data Security</h3>
+                <p>We implement appropriate security measures to protect your personal information.</p>
+                
+                <h3>Contact Us</h3>
+                <p>If you have questions about this Privacy Policy, please contact us at info@panditpravinjoshi.com</p>
+                
+                <p><em>Last updated: <span class="currentUpdate"></span></em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div class="modal" id="termsModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Terms & Conditions</h2>
+                <button class="close-btn" onclick="closeModal('termsModal')">&times;</button>
+            </div>
+            <div class="modal-body">
+                <h3>Orders</h3>
+                <p>All orders are subject to product availability. We reserve the right to refuse or cancel any order.</p>
+                
+                <h3>Pricing</h3>
+                <p>Prices are subject to change without notice. All prices are in Indian Rupees (INR).</p>
+                
+                <h3>Services</h3>
+                <p>Pooja services require advance booking. Dates and times are subject to availability. Cancellation policy applies.</p>
+                
+                <h3>Payment</h3>
+                <p>We accept online payments, cash on delivery, and bank transfers. Payment must be received before service delivery.</p>
+                
+                <h3>Refunds</h3>
+                <p>Refund policy varies by product/service. Please contact us for specific refund requests.</p>
+                
+                <p><em>Last updated: <span class="currentUpdate"></span></em></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- WhatsApp Floating Button -->
+    <div class="whatsapp-float" onclick="openWhatsApp()" title="Chat on WhatsApp">
+        💬
+    </div>
+
+    <!-- Image Zoom Modal -->
+    <div class="modal image-modal" id="imageModal" onclick="closeImageModal()">
+        <div class="image-modal-content" onclick="event.stopPropagation()">
+            <button class="close-btn image-close-btn" onclick="closeImageModal()">&times;</button>
+            <h3 id="zoomedImageTitle" class="zoomed-image-title"></h3>
+            <img id="zoomedImage" src="" alt="Zoomed Product Image" class="zoomed-image">
+        </div>
+    </div>
+
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
+    <script>
+        function closeMobileMenuFunc() {
+            document.getElementById('mobileMenu')?.classList.remove('active');
+        }
+        
+        function showPrivacyPolicy() {
+            document.getElementById('privacyModal')?.classList.add('active');
+        }
+        
+        function showTerms() {
+            document.getElementById('termsModal')?.classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId)?.classList.remove('active');
+        }
+        
+        // Close modals when clicking outside
+        document.querySelectorAll('.modal').forEach(modal => {
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
+
